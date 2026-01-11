@@ -10,7 +10,7 @@ class DatasetEntryCreate(BaseModel):
     prompt: str = Field(..., min_length=1)
     expected_output: Optional[str] = None
     context: Optional[str] = None
-    metadata: Dict[str, Any] = Field(default_factory=dict)
+    extra_data: Dict[str, Any] = Field(default_factory=dict)
 
 
 class DatasetEntryResponse(BaseModel):
@@ -20,7 +20,7 @@ class DatasetEntryResponse(BaseModel):
     prompt: str
     expected_output: Optional[str]
     context: Optional[str]
-    metadata: Dict[str, Any]
+    extra_data: Dict[str, Any]
     created_at: datetime
     
     class Config:
@@ -33,7 +33,7 @@ class DatasetCreate(BaseModel):
     description: Optional[str] = None
     source: Optional[str] = None
     format: Optional[str] = None
-    metadata: Dict[str, Any] = Field(default_factory=dict)
+    extra_data: Dict[str, Any] = Field(default_factory=dict)
     entries: List[DatasetEntryCreate] = Field(default_factory=list)
 
 
@@ -45,7 +45,7 @@ class DatasetResponse(BaseModel):
     source: Optional[str]
     format: Optional[str]
     entry_count: int
-    metadata: Dict[str, Any]
+    extra_data: Dict[str, Any]
     created_at: datetime
     updated_at: datetime
     entries: Optional[List[DatasetEntryResponse]] = None

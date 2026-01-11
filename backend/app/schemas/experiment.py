@@ -68,7 +68,7 @@ class ExperimentResultResponse(BaseModel):
     score_breakdown: Dict[str, Any]
     judge_reasoning: Optional[str]
     error: Optional[str]
-    metadata: Dict[str, Any]
+    extra_data: Dict[str, Any]
     created_at: datetime
     
     class Config:

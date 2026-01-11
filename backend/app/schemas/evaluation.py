@@ -23,7 +23,7 @@ class EvaluationSuiteCreate(BaseModel):
     })
     judge_system_prompt: Optional[str] = None
     config_yaml: Optional[str] = None
-    metadata: Dict[str, Any] = Field(default_factory=dict)
+    extra_data: Dict[str, Any] = Field(default_factory=dict)
 
 
 class EvaluationSuiteResponse(BaseModel):
@@ -38,7 +38,7 @@ class EvaluationSuiteResponse(BaseModel):
     scoring_weights: Dict[str, float]
     judge_system_prompt: Optional[str]
     config_yaml: Optional[str]
-    metadata: Dict[str, Any]
+    extra_data: Dict[str, Any]
     created_at: datetime
     updated_at: datetime
     
