@@ -136,14 +136,21 @@ export default function Settings() {
         <CardContent>
           <div className="space-y-3">
             {[
-              { name: 'Claude Sonnet 4.5', id: 'anthropic/claude-sonnet-4.5', role: 'Judge', paid: true },
-              { name: 'Mistral Small 3.1', id: 'mistralai/mistral-small-3.1-24b-instruct:free', role: 'Candidate', paid: false },
-              { name: 'Google Gemma 3 4B', id: 'google/gemma-3-4b-it:free', role: 'Candidate', paid: false },
-              { name: 'Qwen 3 4B', id: 'qwen/qwen3-4b:free', role: 'Candidate', paid: false },
+              { name: 'DeepSeek R1 (Free)', id: 'deepseek/deepseek-r1:free', role: 'Judge (Default)', paid: false, isDefault: true },
+              { name: 'Claude Sonnet 4.5', id: 'anthropic/claude-sonnet-4.5', role: 'Judge (Premium)', paid: true },
+              { name: 'Mistral Small 3.1 (Free)', id: 'mistralai/mistral-small-3.1-24b-instruct:free', role: 'Candidate', paid: false },
+              { name: 'Google Gemma 3 4B (Free)', id: 'google/gemma-3-4b-it:free', role: 'Candidate', paid: false },
             ].map((model) => (
               <div key={model.id} className="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg">
                 <div>
-                  <p className="text-white font-medium">{model.name}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-white font-medium">{model.name}</p>
+                    {model.isDefault && (
+                      <Badge className="bg-violet-500/20 text-violet-400 border-violet-500/30 text-xs">
+                        Default Judge
+                      </Badge>
+                    )}
+                  </div>
                   <p className="text-slate-500 text-xs font-mono">{model.id}</p>
                 </div>
                 <div className="flex items-center gap-2">
