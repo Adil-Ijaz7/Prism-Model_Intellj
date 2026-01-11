@@ -101,12 +101,12 @@ uvicorn server:app --host 0.0.0.0 --port 8001 --reload
 ### Running an Evaluation
 
 ```bash
-# Run evaluation with direct prompts
+# Run evaluation with direct prompts (uses free judge by default)
 curl -X POST http://localhost:8001/api/run \
   -H "Content-Type: application/json" \
   -d '{
     "prompts": ["What is machine learning?", "Explain quantum computing"],
-    "models": ["anthropic/claude-sonnet-4.5", "xiaomi/mimo-v2-flash"]
+    "models": ["deepseek/deepseek-r1:free", "mistralai/mistral-small-3.1-24b-instruct:free"]
   }'
 
 # Run evaluation with a dataset
@@ -114,7 +114,7 @@ curl -X POST http://localhost:8001/api/run \
   -H "Content-Type: application/json" \
   -d '{
     "dataset_id": "your-dataset-uuid",
-    "models": ["anthropic/claude-sonnet-4.5", "deepseek/deepseek-r1:free"]
+    "models": ["deepseek/deepseek-r1:free", "google/gemma-3-4b-it:free"]
   }'
 ```
 
