@@ -17,13 +17,13 @@ settings = get_settings()
 router = APIRouter(prefix="/run", tags=["Run"])
 
 
-# Default models for evaluation
+# Default models for evaluation (all free tier)
 DEFAULT_MODELS = [
+    "deepseek/deepseek-r1:free",
     "mistralai/mistral-small-3.1-24b-instruct:free",
     "google/gemma-3-4b-it:free",
-    "meta-llama/llama-3.2-3b-instruct:free",
     "qwen/qwen3-4b:free",
-    "huggingfaceh4/zephyr-7b-beta:free",
+    "meta-llama/llama-3.2-3b-instruct:free",
 ]
 
 
