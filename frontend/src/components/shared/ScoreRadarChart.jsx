@@ -11,9 +11,9 @@ import {
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 shadow-lg">
+      <div className="glass-card px-3 py-2 rounded-lg">
         <p className="text-white text-sm font-medium">{payload[0].payload.metric}</p>
-        <p className="text-violet-400 text-sm">{(payload[0].value * 100).toFixed(1)}%</p>
+        <p className="text-teal-400 text-sm font-bold">{(payload[0].value * 100).toFixed(1)}%</p>
       </div>
     );
   }
@@ -34,7 +34,7 @@ export function ScoreRadarChart({ scores, className }) {
     <div className={className}>
       <ResponsiveContainer width="100%" height={300}>
         <RadarChart data={data}>
-          <PolarGrid stroke="#334155" />
+          <PolarGrid stroke="rgba(45, 212, 191, 0.15)" />
           <PolarAngleAxis 
             dataKey="metric" 
             tick={{ fill: '#94a3b8', fontSize: 11 }}
@@ -48,10 +48,16 @@ export function ScoreRadarChart({ scores, className }) {
           <Radar
             name="Score"
             dataKey="value"
-            stroke="#8b5cf6"
-            fill="#8b5cf6"
-            fillOpacity={0.3}
+            stroke="#2dd4bf"
+            fill="url(#radarGradient)"
+            fillOpacity={0.4}
           />
+          <defs>
+            <linearGradient id="radarGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#2dd4bf" />
+              <stop offset="100%" stopColor="#a855f7" />
+            </linearGradient>
+          </defs>
           <Tooltip content={<CustomTooltip />} />
         </RadarChart>
       </ResponsiveContainer>

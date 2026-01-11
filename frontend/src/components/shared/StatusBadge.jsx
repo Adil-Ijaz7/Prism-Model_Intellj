@@ -2,10 +2,10 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 const statusStyles = {
-  pending: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30',
-  running: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
-  completed: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-  failed: 'bg-red-500/20 text-red-400 border-red-500/30',
+  pending: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+  running: 'bg-blue-500/10 text-blue-400 border-blue-500/30 animate-pulse',
+  completed: 'bg-teal-500/10 text-teal-400 border-teal-500/30',
+  failed: 'bg-red-500/10 text-red-400 border-red-500/30',
 };
 
 export function StatusBadge({ status, className }) {
@@ -13,11 +13,12 @@ export function StatusBadge({ status, className }) {
     <Badge 
       variant="outline" 
       className={cn(
-        "capitalize",
-        statusStyles[status] || 'bg-slate-500/20 text-slate-400 border-slate-500/30',
+        "capitalize font-medium",
+        statusStyles[status] || 'bg-slate-500/10 text-slate-400 border-slate-500/30',
         className
       )}
     >
+      {status === 'running' && <span className="w-1.5 h-1.5 rounded-full bg-blue-400 mr-1.5 animate-pulse" />}
       {status}
     </Badge>
   );
