@@ -1,6 +1,6 @@
-# AEXL MOL Frontend
+# PRISM Frontend
 
-Professional dark-mode dashboard for the Model Orchestration Layer.
+Professional dark-mode dashboard for the PRISM Model Intelligence Platform.
 
 ## Quick Start
 
@@ -10,7 +10,6 @@ yarn install
 
 # Set up environment
 cp .env.example .env
-# Edit .env if your backend is not at localhost:8001
 
 # Run development server
 yarn start

@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     default_judge_model: str = "deepseek/deepseek-r1:free"
     
     # Application
-    app_name: str = "AEXL Model Orchestration Layer"
+    app_name: str = "PRISM - Model Intelligence Platform"
     app_version: str = "1.0.0"
     debug: bool = False
     cors_origins: str = "*"
