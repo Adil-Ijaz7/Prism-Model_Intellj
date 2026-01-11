@@ -37,6 +37,8 @@ const DEFAULT_WEIGHTS = {
   conciseness: 0.10,
 };
 
+const DEFAULT_JUDGE_MODEL = 'deepseek/deepseek-r1:free';
+
 export default function EvaluationSuites() {
   const navigate = useNavigate();
   const [createOpen, setCreateOpen] = useState(false);
@@ -45,7 +47,7 @@ export default function EvaluationSuites() {
     name: '',
     description: '',
     dataset_id: '',
-    judge_model: '',
+    judge_model: DEFAULT_JUDGE_MODEL,
     models: [],
     rubric: '',
     scoring_weights: { ...DEFAULT_WEIGHTS },
