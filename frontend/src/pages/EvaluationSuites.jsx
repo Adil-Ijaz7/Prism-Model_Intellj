@@ -311,12 +311,12 @@ export default function EvaluationSuites() {
                 onValueChange={(value) => setNewSuite({ ...newSuite, judge_model: value })}
               >
                 <SelectTrigger className="bg-slate-900 border-slate-700 text-white">
-                  <SelectValue placeholder="Select judge model" />
+                  <SelectValue placeholder="Select judge model (default: DeepSeek R1 Free)" />
                 </SelectTrigger>
                 <SelectContent className="bg-slate-900 border-slate-700">
                   {judgeModels.map((m) => (
                     <SelectItem key={m.id} value={m.model_id} className="text-white">
-                      {m.name}
+                      {m.name} {m.is_free && '(Free)'} {m.model_id === DEFAULT_JUDGE_MODEL && '★ Default'}
                     </SelectItem>
                   ))}
                 </SelectContent>
