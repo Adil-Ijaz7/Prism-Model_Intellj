@@ -150,11 +150,11 @@ curl -X POST http://localhost:8001/api/datasets/{id}/upload/csv \
 
 | Model | Type | Description |
 |-------|------|-------------|
-| `anthropic/claude-sonnet-4.5` | Paid | High-end baseline, default judge |
-| `xiaomi/mimo-v2-flash` | Free | Frontier open-source model |
-| `deepseek/deepseek-r1:free` | Free | Reasoning model for CoT tasks |
-| `meta-llama/llama-3.3-8b-instruct:free` | Free | Llama family model |
-| `mistralai/devstral-small:free` | Free | Mistral model for code |
+| `deepseek/deepseek-r1:free` | Free | **DEFAULT JUDGE** - Reasoning model with strong eval capabilities |
+| `mistralai/mistral-small-3.1-24b-instruct:free` | Free | General-purpose model |
+| `google/gemma-3-4b-it:free` | Free | Lightweight Google model |
+| `qwen/qwen3-4b:free` | Free | Qwen model for general tasks |
+| `anthropic/claude-sonnet-4.5` | Paid | Premium judge option for gold evaluations |
 
 ## Scoring Dimensions
 
