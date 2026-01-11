@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
     
     # Judge Model
-    default_judge_model: str = "anthropic/claude-sonnet-4.5"
+    default_judge_model: str = "deepseek/deepseek-r1:free"
     
     # Application
     app_name: str = "AEXL Model Orchestration Layer"
