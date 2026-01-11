@@ -47,7 +47,7 @@ async def create_dataset(
         description=dataset_data.description,
         source=dataset_data.source,
         format=dataset_data.format,
-        metadata=dataset_data.metadata,
+        extra_data=dataset_data.extra_data,
         entry_count=len(dataset_data.entries),
     )
     db.add(dataset)
@@ -60,7 +60,7 @@ async def create_dataset(
             prompt=entry_data.prompt,
             expected_output=entry_data.expected_output,
             context=entry_data.context,
-            metadata=entry_data.metadata,
+            extra_data=entry_data.extra_data,
         )
         db.add(entry)
     
