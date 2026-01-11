@@ -24,13 +24,13 @@ class DatasetService:
         self,
         name: str,
         description: Optional[str] = None,
-        metadata: Optional[Dict[str, Any]] = None,
+        extra_data: Optional[Dict[str, Any]] = None,
     ) -> Dataset:
         """Create a new dataset."""
         dataset = Dataset(
             name=name,
             description=description,
-            metadata=metadata or {},
+            extra_data=extra_data or {},
         )
         self.db.add(dataset)
         await self.db.commit()
@@ -84,7 +84,7 @@ class DatasetService:
                     prompt=prompt.strip(),
                     expected_output=row.get(expected_column, "").strip() or None,
                     context=row.get(context_column, "").strip() or None,
-                    metadata={k: v for k, v in row.items() if k not in [
+                    extra_data={k: v for k, v in row.items() if k not in [
                         prompt_column, expected_column, context_column
                     ]},
                 )
@@ -157,7 +157,7 @@ class DatasetService:
                     prompt=prompt.strip() if isinstance(prompt, str) else str(prompt),
                     expected_output=data.get(expected_key),
                     context=data.get(context_key),
-                    metadata={k: v for k, v in data.items() if k not in [
+                    extra_data={k: v for k, v in data.items() if k not in [
                         prompt_key, expected_key, context_key
                     ]},
                 )
@@ -225,7 +225,7 @@ class DatasetService:
                 prompt=entry_data["prompt"],
                 expected_output=entry_data.get("expected_output"),
                 context=entry_data.get("context"),
-                metadata=entry_data.get("metadata", {}),
+                extra_data=entry_data.get("extra_data", {}),
             )
             self.db.add(entry)
             entries_created += 1
