@@ -98,3 +98,37 @@ Client → FastAPI (21 endpoints) → Services → OpenRouter API
 3. Create a dataset with prompts
 4. Run first evaluation with `/api/run`
 5. View results on `/api/leaderboard`
+
+---
+
+## Frontend Dashboard (2026-01-11)
+
+### Implemented Features
+- [x] React + Tailwind CSS dashboard with dark theme
+- [x] React Query for data fetching and caching
+- [x] 7 pages: Dashboard, Datasets, Models, Evaluation Suites, Experiments, Leaderboard, Settings
+- [x] Sidebar navigation with collapse functionality
+- [x] API status indicator in header
+- [x] All CRUD operations wired to backend API
+
+### Pages
+1. **Dashboard** - Stats cards, recent experiments, quick actions
+2. **Datasets** - List, create, upload CSV/JSONL, preview entries
+3. **Models** - List, create, seed defaults, toggle active status
+4. **Evaluation Suites** - Configure evaluations, select models/datasets, run experiments
+5. **Experiments** - List with filters, detailed view with charts and results
+6. **Leaderboard** - Model rankings with sorting and filtering
+7. **Settings** - API config, scoring weights, documentation links
+
+### Frontend Tech Stack
+- React 18 with React Router
+- React Query (@tanstack/react-query)
+- Tailwind CSS + shadcn/ui components
+- Recharts for visualizations
+- Axios for API calls
+
+### Testing Results
+- 21/21 frontend tests passed
+- 100% navigation working
+- All interactive elements functional
+- Dark theme consistent
