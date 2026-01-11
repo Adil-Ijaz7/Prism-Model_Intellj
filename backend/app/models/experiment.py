@@ -62,9 +62,9 @@ class ExperimentResult(Base):
     score_breakdown = Column(JSON, default=dict)  # Detailed scoring info
     judge_reasoning = Column(Text)  # Judge model's explanation
     
-    # Metadata
+    # Additional data
     error = Column(Text)  # Error message if failed
-    metadata = Column(JSON, default=dict)
+    extra_data = Column(JSON, default=dict)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     
     # Relationship

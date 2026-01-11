@@ -19,7 +19,7 @@ class Dataset(Base):
     source = Column(String(500))  # file path or URL
     format = Column(String(50))  # csv, jsonl
     entry_count = Column(Integer, default=0)
-    metadata = Column(JSON, default=dict)
+    extra_data = Column(JSON, default=dict)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
     
@@ -36,7 +36,7 @@ class DatasetEntry(Base):
     prompt = Column(Text, nullable=False)
     expected_output = Column(Text)  # Ground truth for comparison
     context = Column(Text)  # Optional context for RAG-style evaluations
-    metadata = Column(JSON, default=dict)  # tags, difficulty, category
+    extra_data = Column(JSON, default=dict)  # tags, difficulty, category
     embedding = Column(Vector(1536))  # For semantic similarity search
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     

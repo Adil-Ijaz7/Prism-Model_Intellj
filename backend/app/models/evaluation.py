@@ -34,9 +34,9 @@ class EvaluationSuite(Base):
     # System prompt for judge
     judge_system_prompt = Column(Text)
     
-    # Metadata
+    # Additional data
     config_yaml = Column(Text)  # Full YAML for reproducibility
-    metadata = Column(JSON, default=dict)
+    extra_data = Column(JSON, default=dict)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 
