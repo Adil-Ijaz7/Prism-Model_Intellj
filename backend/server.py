@@ -166,43 +166,46 @@ async def seed_models():
             "capabilities": {"reasoning": True, "code": True},
         },
         {
-            "name": "Llama 3.3 8B Instruct Free",
+            "name": "Mistral Small 3.1 Free",
             "provider": "openrouter",
-            "model_id": "meta-llama/llama-3.3-8b-instruct:free",
-            "description": "Free Llama-family model from Meta",
+            "model_id": "mistralai/mistral-small-3.1-24b-instruct:free",
+            "description": "Free Mistral model for code and reasoning",
+            "context_length": 96000,
+            "cost_per_input_token": 0.0,
+            "cost_per_output_token": 0.0,
+            "is_free": True,
+            "is_judge_capable": True,
+            "capabilities": {"reasoning": True, "code": True},
+        },
+        {
+            "name": "Google Gemma 3 4B Free",
+            "provider": "openrouter",
+            "model_id": "google/gemma-3-4b-it:free",
+            "description": "Free lightweight Google model",
             "context_length": 8192,
             "cost_per_input_token": 0.0,
             "cost_per_output_token": 0.0,
             "is_free": True,
             "is_judge_capable": False,
-            "capabilities": {"reasoning": True, "code": True},
-        },
-        {
-            "name": "Mistral Devstral Small Free",
-            "provider": "openrouter",
-            "model_id": "mistralai/devstral-small:free",
-            "description": "Free Mistral-family model for code and reasoning",
-            "context_length": 32000,
-            "cost_per_input_token": 0.0,
-            "cost_per_output_token": 0.0,
-            "is_free": True,
-            "is_judge_capable": False,
-            "capabilities": {"reasoning": True, "code": True},
+            "capabilities": {"reasoning": True},
         },
     ]
     
-    async with async_session_maker() as session:
-        created = 0
-        for model_data in default_models:
-            # Check if exists
-            result = await session.execute(
-                select(Model).where(Model.model_id == model_data["model_id"])
-            )
-            if not result.scalar_one_or_none():
-                model = Model(**model_data)
-                session.add(model)
-                created += 1
+    try:
+        async with async_session_maker() as session:
+            created = 0
+            for model_data in default_models:
+                # Check if exists
+                result = await session.execute(
+                    select(Model).where(Model.model_id == model_data["model_id"])
+                )
+                if not result.scalar_one_or_none():
+                    model = Model(**model_data)
+                    session.add(model)
+                    created += 1
+            
+            await session.commit()
         
-        await session.commit()
-    
-    return {"message": f"Seeded {created} models", "total": len(default_models)}
+        return {"message": f"Seeded {created} models", "total": len(default_models)}
+    except Exception as e:
+        return {"message": f"Database not available: {str(e)}", "total": 0}
