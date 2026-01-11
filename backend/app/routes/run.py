@@ -19,11 +19,11 @@ router = APIRouter(prefix="/run", tags=["Run"])
 
 # Default models for evaluation
 DEFAULT_MODELS = [
-    "anthropic/claude-sonnet-4.5",
-    "xiaomi/mimo-v2-flash",
-    "deepseek/deepseek-r1:free",
-    "meta-llama/llama-3.3-8b-instruct:free",
-    "mistralai/devstral-small:free",
+    "mistralai/mistral-small-3.1-24b-instruct:free",
+    "google/gemma-3-4b-it:free",
+    "meta-llama/llama-3.2-3b-instruct:free",
+    "qwen/qwen3-4b:free",
+    "huggingfaceh4/zephyr-7b-beta:free",
 ]
 
 
