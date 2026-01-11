@@ -1,80 +1,26 @@
+"""AEXL Model Orchestration Layer (MOL) - Main FastAPI Application."""
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, APIRouter
+from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
 
-
+# Load environment variables
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
-# Create the main app without a prefix
-app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
-
-
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
-async def root():
-    return {"message": "Hello World"}
-
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
-
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
-
-# Include the router in the main app
-app.include_router(api_router)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
-    allow_methods=["*"],
-    allow_headers=["*"],
+from app.config import get_settings
+from app.database import init_db, close_db
+from app.routes import (
+    models_router,
+    datasets_router,
+    experiments_router,
+    run_router,
+    judge_router,
+    leaderboard_router,
+    metrics_router,
 )
 
 # Configure logging
@@ -84,6 +30,179 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()
+settings = get_settings()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Application lifespan manager."""
+    # Startup
+    logger.info("Starting AEXL Model Orchestration Layer...")
+    try:
+        await init_db()
+        logger.info("Database initialized successfully")
+    except Exception as e:
+        logger.warning(f"Database initialization skipped: {e}")
+    
+    yield
+    
+    # Shutdown
+    logger.info("Shutting down AEXL MOL...")
+    await close_db()
+
+
+# Create FastAPI app
+app = FastAPI(
+    title=settings.app_name,
+    version=settings.app_version,
+    description="""
+    AEXL Model Orchestration Layer (MOL) - Infrastructure for evaluating and comparing LLM models.
+    
+    ## Features
+    - Evaluate LLM models using configurable evaluation suites
+    - LLM-as-Judge scoring with customizable rubrics
+    - Support for multiple scoring dimensions (correctness, relevance, coherence, etc.)
+    - Dataset ingestion (CSV, JSONL)
+    - Experiment tracking and reproducibility via YAML configs
+    - Model leaderboards and metrics
+    - Regression testing via experiment comparison
+    - Cost and latency tracking
+    
+    ## Default Models
+    - anthropic/claude-sonnet-4.5 (Judge model)
+    - xiaomi/mimo-v2-flash
+    - deepseek/deepseek-r1:free
+    - meta-llama/llama-3.3-8b-instruct:free
+    - mistralai/devstral-small:free
+    """,
+    lifespan=lifespan,
+)
+
+# Create API router with /api prefix
+api_router = APIRouter(prefix="/api")
+
+# Health check endpoint
+@api_router.get("/")
+async def root():
+    """Root endpoint - health check."""
+    return {
+        "name": settings.app_name,
+        "version": settings.app_version,
+        "status": "healthy",
+    }
+
+
+@api_router.get("/health")
+async def health():
+    """Health check endpoint."""
+    return {"status": "ok"}
+
+
+# Include all routers
+api_router.include_router(models_router)
+api_router.include_router(datasets_router)
+api_router.include_router(experiments_router)
+api_router.include_router(run_router)
+api_router.include_router(judge_router)
+api_router.include_router(leaderboard_router)
+api_router.include_router(metrics_router)
+
+# Add API router to app
+app.include_router(api_router)
+
+# Configure CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins.split(","),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+# Seed default models endpoint
+@api_router.post("/seed/models")
+async def seed_models():
+    """Seed default models into the database."""
+    from sqlalchemy import select
+    from app.database import async_session_maker
+    from app.models.model import Model
+    
+    default_models = [
+        {
+            "name": "Claude Sonnet 4.5",
+            "provider": "openrouter",
+            "model_id": "anthropic/claude-sonnet-4.5",
+            "description": "High-end Anthropic model, excellent for complex reasoning and as a judge model",
+            "context_length": 200000,
+            "cost_per_input_token": 3.0,
+            "cost_per_output_token": 15.0,
+            "is_free": False,
+            "is_judge_capable": True,
+            "capabilities": {"reasoning": True, "code": True, "analysis": True},
+        },
+        {
+            "name": "Xiaomi MiMo v2 Flash",
+            "provider": "openrouter",
+            "model_id": "xiaomi/mimo-v2-flash",
+            "description": "Free frontier-level open-source model with large context",
+            "context_length": 128000,
+            "cost_per_input_token": 0.0,
+            "cost_per_output_token": 0.0,
+            "is_free": True,
+            "is_judge_capable": False,
+            "capabilities": {"reasoning": True, "code": True},
+        },
+        {
+            "name": "DeepSeek R1 Free",
+            "provider": "openrouter",
+            "model_id": "deepseek/deepseek-r1:free",
+            "description": "Free reasoning model, good for chain-of-thought tasks",
+            "context_length": 64000,
+            "cost_per_input_token": 0.0,
+            "cost_per_output_token": 0.0,
+            "is_free": True,
+            "is_judge_capable": False,
+            "capabilities": {"reasoning": True, "code": True},
+        },
+        {
+            "name": "Llama 3.3 8B Instruct Free",
+            "provider": "openrouter",
+            "model_id": "meta-llama/llama-3.3-8b-instruct:free",
+            "description": "Free Llama-family model from Meta",
+            "context_length": 8192,
+            "cost_per_input_token": 0.0,
+            "cost_per_output_token": 0.0,
+            "is_free": True,
+            "is_judge_capable": False,
+            "capabilities": {"reasoning": True, "code": True},
+        },
+        {
+            "name": "Mistral Devstral Small Free",
+            "provider": "openrouter",
+            "model_id": "mistralai/devstral-small:free",
+            "description": "Free Mistral-family model for code and reasoning",
+            "context_length": 32000,
+            "cost_per_input_token": 0.0,
+            "cost_per_output_token": 0.0,
+            "is_free": True,
+            "is_judge_capable": False,
+            "capabilities": {"reasoning": True, "code": True},
+        },
+    ]
+    
+    async with async_session_maker() as session:
+        created = 0
+        for model_data in default_models:
+            # Check if exists
+            result = await session.execute(
+                select(Model).where(Model.model_id == model_data["model_id"])
+            )
+            if not result.scalar_one_or_none():
+                model = Model(**model_data)
+                session.add(model)
+                created += 1
+        
+        await session.commit()
+    
+    return {"message": f"Seeded {created} models", "total": len(default_models)}
