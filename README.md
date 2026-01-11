@@ -5,13 +5,42 @@ Infrastructure for evaluating and comparing LLM models using judge models, datas
 ## Features
 
 - **Model Evaluation**: Run evaluations across multiple LLM models simultaneously
-- **LLM-as-Judge Scoring**: Use powerful models (default: Claude Sonnet 4.5) to evaluate responses
+- **LLM-as-Judge Scoring**: Use DeepSeek R1 (free) as default judge to evaluate responses
 - **Customizable Metrics**: Score on correctness, relevance, coherence, faithfulness, safety, and conciseness
 - **Dataset Ingestion**: Support for CSV and JSONL formats
 - **Experiment Tracking**: Persistent run history with full reproducibility via YAML configs
 - **Leaderboard**: Compare models by average scores, latency, and cost
 - **Regression Testing**: Compare experiments to detect performance changes
 - **Cost & Latency Tracking**: Monitor API costs and response times
+
+## Free Judge Model Mode
+
+AEXL MOL uses **DeepSeek R1 (Free)** as the default judge model for evaluations.
+
+### Why DeepSeek R1?
+- **Cost-Free**: No API costs for judge evaluations
+- **Strong Reasoning**: Excellent chain-of-thought capabilities for rubric-based evaluation
+- **Suitable for Evals**: Produces structured JSON scores reliably
+
+### Default Judge
+```
+deepseek/deepseek-r1:free
+```
+
+### Override with Paid Judge
+For gold-standard evaluations requiring higher accuracy, you can override with a paid model:
+
+```bash
+# Via API
+curl -X POST http://localhost:8001/api/run \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompts": ["What is AI?"],
+    "judge_model": "anthropic/claude-sonnet-4.5"
+  }'
+```
+
+Or select a different judge in the UI when creating an evaluation suite.
 
 ## Quick Start
 
