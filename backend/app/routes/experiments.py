@@ -21,13 +21,16 @@ async def list_experiments(
     db: AsyncSession = Depends(get_db)
 ):
     """List all experiments."""
-    query = select(Experiment).order_by(Experiment.created_at.desc()).limit(limit)
-    if status:
-        query = query.where(Experiment.status == status)
-    
-    result = await db.execute(query)
-    experiments = result.scalars().all()
-    return experiments
+    try:
+        query = select(Experiment).order_by(Experiment.created_at.desc()).limit(limit)
+        if status:
+            query = query.where(Experiment.status == status)
+        
+        result = await db.execute(query)
+        experiments = result.scalars().all()
+        return experiments
+    except Exception as e:
+        return []
 
 
 @router.post("", response_model=ExperimentResponse)

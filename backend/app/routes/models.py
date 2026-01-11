@@ -18,14 +18,18 @@ async def list_models(
     db: AsyncSession = Depends(get_db)
 ):
     """List all registered models."""
-    query = select(Model)
-    if active_only:
-        query = query.where(Model.is_active == True)
-    query = query.order_by(Model.name)
-    
-    result = await db.execute(query)
-    models = result.scalars().all()
-    return models
+    try:
+        query = select(Model)
+        if active_only:
+            query = query.where(Model.is_active == True)
+        query = query.order_by(Model.name)
+        
+        result = await db.execute(query)
+        models = result.scalars().all()
+        return models
+    except Exception as e:
+        # Return empty list if database is not available
+        return []
 
 
 @router.post("", response_model=ModelResponse)

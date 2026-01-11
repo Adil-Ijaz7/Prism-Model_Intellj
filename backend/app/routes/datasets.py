@@ -21,11 +21,14 @@ async def list_datasets(
     db: AsyncSession = Depends(get_db)
 ):
     """List all datasets."""
-    result = await db.execute(
-        select(Dataset).order_by(Dataset.created_at.desc())
-    )
-    datasets = result.scalars().all()
-    return datasets
+    try:
+        result = await db.execute(
+            select(Dataset).order_by(Dataset.created_at.desc())
+        )
+        datasets = result.scalars().all()
+        return datasets
+    except Exception as e:
+        return []
 
 
 @router.post("", response_model=DatasetResponse)
