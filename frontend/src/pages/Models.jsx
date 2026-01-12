@@ -121,7 +121,7 @@ export default function Models() {
           </Button>
           <Button 
             onClick={() => setCreateOpen(true)}
-            className="bg-violet-600 hover:bg-violet-700"
+            className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
             data-testid="create-model-btn"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -131,7 +131,7 @@ export default function Models() {
       </div>
 
       {/* Models Table */}
-      <Card className="bg-[#0d1320] border-slate-800/50">
+      <Card className="glass-card border-teal-500/10">
         <CardContent className="p-0">
           {isLoading ? (
             <LoadingState message="Loading models..." />
@@ -146,7 +146,7 @@ export default function Models() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="border-slate-800 hover:bg-transparent">
+                <TableRow className="border-teal-500/10 hover:bg-transparent">
                   <TableHead className="text-slate-400">Model</TableHead>
                   <TableHead className="text-slate-400">Provider</TableHead>
                   <TableHead className="text-slate-400">Role</TableHead>
@@ -159,12 +159,12 @@ export default function Models() {
                 {models.map((model) => (
                   <TableRow 
                     key={model.id} 
-                    className="border-slate-800 hover:bg-slate-800/50"
+                    className="border-teal-500/5 hover:bg-teal-500/5"
                   >
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-indigo-600/20 flex items-center justify-center">
-                          <Cpu className="w-4 h-4 text-indigo-400" />
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center">
+                          <Cpu className="w-4 h-4 text-teal-400" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
@@ -325,7 +325,7 @@ export default function Models() {
             </Button>
             <Button 
               onClick={handleCreate} 
-              className="bg-violet-600 hover:bg-violet-700"
+              className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
               disabled={createModel.isPending}
             >
               {createModel.isPending ? 'Creating...' : 'Add Model'}
