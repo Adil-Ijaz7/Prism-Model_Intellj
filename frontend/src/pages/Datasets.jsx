@@ -153,7 +153,7 @@ export default function Datasets() {
         </div>
         <Button 
           onClick={() => setCreateOpen(true)}
-          className="bg-violet-600 hover:bg-violet-700"
+          className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
           data-testid="create-dataset-btn"
         >
           <Plus className="w-4 h-4 mr-2" />
@@ -162,7 +162,7 @@ export default function Datasets() {
       </div>
 
       {/* Datasets Table */}
-      <Card className="bg-[#0d1320] border-slate-800/50">
+      <Card className="glass-card border-teal-500/10">
         <CardContent className="p-0">
           {isLoading ? (
             <LoadingState message="Loading datasets..." />
@@ -177,7 +177,7 @@ export default function Datasets() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="border-slate-800 hover:bg-transparent">
+                <TableRow className="border-teal-500/10 hover:bg-transparent">
                   <TableHead className="text-slate-400">Name</TableHead>
                   <TableHead className="text-slate-400">Format</TableHead>
                   <TableHead className="text-slate-400">Entries</TableHead>
@@ -189,12 +189,12 @@ export default function Datasets() {
                 {datasets.map((dataset) => (
                   <TableRow 
                     key={dataset.id} 
-                    className="border-slate-800 hover:bg-slate-800/50"
+                    className="border-teal-500/5 hover:bg-teal-500/5"
                   >
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded bg-violet-600/20 flex items-center justify-center">
-                          <Database className="w-4 h-4 text-violet-400" />
+                        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center">
+                          <Database className="w-4 h-4 text-teal-400" />
                         </div>
                         <div>
                           <p className="text-white font-medium">{dataset.name}</p>
@@ -292,7 +292,7 @@ export default function Datasets() {
             </Button>
             <Button 
               onClick={handleCreate} 
-              className="bg-violet-600 hover:bg-violet-700"
+              className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
               disabled={createDataset.isPending}
             >
               {createDataset.isPending ? 'Creating...' : 'Create & Upload'}
@@ -331,9 +331,9 @@ export default function Datasets() {
             </div>
             <div className="text-xs text-slate-500">
               <p className="font-medium mb-1">Expected columns/keys:</p>
-              <p>• <code className="text-violet-400">prompt</code> - The input prompt (required)</p>
-              <p>• <code className="text-violet-400">expected_output</code> - Expected response</p>
-              <p>• <code className="text-violet-400">context</code> - Additional context</p>
+              <p>• <code className="text-teal-400">prompt</code> - The input prompt (required)</p>
+              <p>• <code className="text-teal-400">expected_output</code> - Expected response</p>
+              <p>• <code className="text-teal-400">context</code> - Additional context</p>
             </div>
           </div>
           <DialogFooter>
@@ -342,7 +342,7 @@ export default function Datasets() {
             </Button>
             <Button 
               onClick={handleUpload} 
-              className="bg-violet-600 hover:bg-violet-700"
+              className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
               disabled={!uploadFile || uploadCSV.isPending || uploadJSONL.isPending}
             >
               {(uploadCSV.isPending || uploadJSONL.isPending) ? 'Uploading...' : 'Upload'}
