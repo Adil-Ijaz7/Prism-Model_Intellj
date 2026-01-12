@@ -1,4 +1,4 @@
-"""AEXL Model Orchestration Layer (MOL) - Main FastAPI Application."""
+"""PRISM - Model Intelligence Platform - Main FastAPI Application."""
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, APIRouter
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,7 +37,7 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     """Application lifespan manager."""
     # Startup
-    logger.info("Starting AEXL Model Orchestration Layer...")
+    logger.info("Starting PRISM - Model Intelligence Platform...")
     try:
         await init_db()
         logger.info("Database initialized successfully")
@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
     yield
     
     # Shutdown
-    logger.info("Shutting down AEXL MOL...")
+    logger.info("Shutting down PRISM...")
     await close_db()
 
 
@@ -56,7 +56,7 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
     description="""
-    AEXL Model Orchestration Layer (MOL) - Infrastructure for evaluating and comparing LLM models.
+    PRISM - Model Intelligence Platform for evaluating and comparing LLM models.
     
     ## Features
     - Evaluate LLM models using configurable evaluation suites
