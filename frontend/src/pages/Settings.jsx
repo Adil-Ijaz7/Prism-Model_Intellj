@@ -41,7 +41,7 @@ export default function Settings() {
   };
 
   return (
-    <div className="space-y-6 animate-fade-in" data-testid="settings-page">
+    <div className="space-y-6 animate-fade-in pb-8" data-testid="settings-page">
       {/* Header */}
       <div className="flex items-center gap-4">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-purple-500 flex items-center justify-center">
