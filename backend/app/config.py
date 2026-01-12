@@ -1,4 +1,4 @@
-"""Configuration settings for AEXL MOL."""
+"""Configuration settings for PRISM."""
 import os
 from functools import lru_cache
 from pydantic_settings import BaseSettings
