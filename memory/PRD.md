@@ -1,14 +1,15 @@
-# AEXL Model Orchestration Layer (MOL) - PRD
+# PRISM - Model Intelligence Platform
 
 ## Original Problem Statement
-Build a full AI engineering backend for evaluating and comparing LLM models using judge models, datasets, and metrics.
+Build a full AI engineering backend for evaluating and comparing LLM models using judge models, datasets, and metrics, with a modern web dashboard frontend.
 
 ## User Choices
 - **Database**: PostgreSQL + pgvector (not MongoDB)
 - **API Provider**: OpenRouter with user's API key
-- **Default Judge**: Claude Sonnet 4.5 (configurable)
+- **Default Judge**: DeepSeek R1 (free) - configurable
 - **Deployment**: Docker + docker-compose
-- **Initial Models**: Claude Sonnet 4.5, Xiaomi MiMo v2 Flash, DeepSeek R1, Mistral Small, Google Gemma
+- **Initial Models**: DeepSeek R1, Claude Sonnet 4.5, Mistral Small 3.1, Google Gemma 3 4B
+- **App Branding**: PRISM - Model Intelligence Platform
 
 ## User Personas
 1. **ML Engineers**: Running model evaluations and benchmarks
@@ -24,15 +25,18 @@ Build a full AI engineering backend for evaluating and comparing LLM models usin
 - Experiment tracking with YAML configs
 - Leaderboard and metrics endpoints
 - Docker deployment
+- Modern React dashboard with dark theme
 
 ## Architecture
 ```
-Client → FastAPI (21 endpoints) → Services → OpenRouter API
-                                      ↓
-                              PostgreSQL + pgvector
+Client → React Dashboard → FastAPI (21 endpoints) → Services → OpenRouter API
+                                                        ↓
+                                                PostgreSQL + pgvector
 ```
 
-## What's Been Implemented (2026-01-11)
+## What's Been Implemented
+
+### Backend (2026-01-11)
 - [x] FastAPI application with 21 API endpoints
 - [x] Database models (Models, Datasets, Experiments, Results)
 - [x] OpenRouter service for model execution
@@ -45,6 +49,24 @@ Client → FastAPI (21 endpoints) → Services → OpenRouter API
 - [x] Example datasets (CSV, JSONL)
 - [x] Documentation (README, ARCHITECTURE, API)
 - [x] Graceful error handling when DB unavailable
+
+### Frontend Dashboard (2026-01-11 - 2026-01-12)
+- [x] React + Tailwind CSS dashboard
+- [x] React Query for data fetching and caching
+- [x] 7 pages: Dashboard, Datasets, Models, Evaluation Suites, Experiments, Leaderboard, Settings
+- [x] Sidebar navigation with collapse functionality
+- [x] API status indicator in header
+
+### UI Redesign (2026-01-12) ✅
+- [x] App renamed to "PRISM - Model Intelligence Platform"
+- [x] Modern teal/purple gradient dark theme
+- [x] Glass-morphism card effects with subtle borders
+- [x] Consistent button styling (teal gradients)
+- [x] Custom scrollbar styling
+- [x] Gradient text effects for emphasis
+- [x] Hover animations and transitions
+- [x] Settings page scroll fix (all content accessible)
+- [x] All 7 pages updated with new design system
 
 ## API Endpoints (21 total)
 | Endpoint | Method | Description |
@@ -69,18 +91,27 @@ Client → FastAPI (21 endpoints) → Services → OpenRouter API
 | /api/models | GET/POST | List/Register models |
 | /api/seed/models | POST | Seed default models |
 
+## Testing Results (2026-01-12)
+- Backend: 7/7 tests passed (100%)
+- Frontend: All pages load correctly
+- Navigation: 7/7 sidebar links working
+- Settings scroll: Fixed - all sections accessible
+- Design consistency: All pages using teal/purple theme
+
 ## Prioritized Backlog
 
 ### P0 - Critical
 - None (core functionality complete)
 
 ### P1 - High Priority
+- [ ] Full CRUD for Evaluation Suites on frontend
 - [ ] Add PostgreSQL service to Emergent environment
 - [ ] Implement streaming progress updates for long evaluations
 - [ ] Add retry logic with exponential backoff for API calls
+- [ ] Advanced charts for comparing experiments
 
 ### P2 - Medium Priority
-- [ ] Web UI dashboard (React)
+- [ ] Real-time evaluation progress tracking (WebSockets)
 - [ ] CLI tool for local development
 - [ ] Semantic similarity search using pgvector embeddings
 - [ ] Webhook notifications on evaluation completion
@@ -99,36 +130,23 @@ Client → FastAPI (21 endpoints) → Services → OpenRouter API
 4. Run first evaluation with `/api/run`
 5. View results on `/api/leaderboard`
 
----
+## Tech Stack
+### Backend
+- Python 3.11+
+- FastAPI
+- PostgreSQL + pgvector
+- SQLAlchemy (async)
+- OpenRouter API
 
-## Frontend Dashboard (2026-01-11)
-
-### Implemented Features
-- [x] React + Tailwind CSS dashboard with dark theme
-- [x] React Query for data fetching and caching
-- [x] 7 pages: Dashboard, Datasets, Models, Evaluation Suites, Experiments, Leaderboard, Settings
-- [x] Sidebar navigation with collapse functionality
-- [x] API status indicator in header
-- [x] All CRUD operations wired to backend API
-
-### Pages
-1. **Dashboard** - Stats cards, recent experiments, quick actions
-2. **Datasets** - List, create, upload CSV/JSONL, preview entries
-3. **Models** - List, create, seed defaults, toggle active status
-4. **Evaluation Suites** - Configure evaluations, select models/datasets, run experiments
-5. **Experiments** - List with filters, detailed view with charts and results
-6. **Leaderboard** - Model rankings with sorting and filtering
-7. **Settings** - API config, scoring weights, documentation links
-
-### Frontend Tech Stack
+### Frontend
 - React 18 with React Router
 - React Query (@tanstack/react-query)
 - Tailwind CSS + shadcn/ui components
 - Recharts for visualizations
 - Axios for API calls
 
-### Testing Results
-- 21/21 frontend tests passed
-- 100% navigation working
-- All interactive elements functional
-- Dark theme consistent
+## Key Files
+- `/app/backend/server.py` - Main FastAPI application
+- `/app/frontend/src/App.js` - React router and layout
+- `/app/frontend/src/index.css` - Global theme styles
+- `/app/docker-compose.yml` - Docker deployment config
