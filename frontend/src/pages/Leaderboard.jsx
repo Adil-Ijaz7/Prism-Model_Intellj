@@ -104,22 +104,22 @@ export default function Leaderboard() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardContent className="p-4">
             <p className="text-slate-400 text-sm">Total Models</p>
-            <p className="text-2xl font-bold text-white">{leaderboard?.total_models || 0}</p>
+            <p className="text-2xl font-bold gradient-text">{leaderboard?.total_models || 0}</p>
           </CardContent>
         </Card>
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardContent className="p-4">
             <p className="text-slate-400 text-sm">Total Evaluations</p>
-            <p className="text-2xl font-bold text-white">{leaderboard?.total_evaluations || 0}</p>
+            <p className="text-2xl font-bold gradient-text">{leaderboard?.total_evaluations || 0}</p>
           </CardContent>
         </Card>
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardContent className="p-4">
             <p className="text-slate-400 text-sm">Top Score</p>
-            <p className="text-2xl font-bold text-emerald-400">
+            <p className="text-2xl font-bold text-teal-400">
               {sortedEntries[0]?.avg_score 
                 ? `${(sortedEntries[0].avg_score * 100).toFixed(1)}%`
                 : 'N/A'}
@@ -130,7 +130,7 @@ export default function Leaderboard() {
 
       {/* Chart */}
       {chartData.length > 0 && (
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardHeader>
             <CardTitle className="text-white">Top 10 Models by Score</CardTitle>
           </CardHeader>
@@ -150,7 +150,7 @@ export default function Leaderboard() {
                   labelStyle={{ color: '#fff' }}
                   formatter={(value) => [`${(value * 100).toFixed(1)}%`, 'Score']}
                 />
-                <Bar dataKey="score" fill="#8b5cf6" radius={[0, 4, 4, 0]} />
+                <Bar dataKey="score" fill="#2dd4bf" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -158,7 +158,7 @@ export default function Leaderboard() {
       )}
 
       {/* Leaderboard Table */}
-      <Card className="bg-[#0d1320] border-slate-800/50">
+      <Card className="glass-card border-teal-500/10">
         <CardContent className="p-0">
           {isLoading ? (
             <LoadingState message="Loading leaderboard..." />
@@ -171,7 +171,7 @@ export default function Leaderboard() {
           ) : (
             <Table>
               <TableHeader>
-                <TableRow className="border-slate-800 hover:bg-transparent">
+                <TableRow className="border-teal-500/10 hover:bg-transparent">
                   <TableHead className="text-slate-400 w-16">Rank</TableHead>
                   <TableHead className="text-slate-400">Model</TableHead>
                   <TableHead className="text-slate-400">Score</TableHead>
@@ -187,7 +187,7 @@ export default function Leaderboard() {
                 {sortedEntries.map((entry, idx) => (
                   <TableRow 
                     key={entry.model_id} 
-                    className="border-slate-800 hover:bg-slate-800/50"
+                    className="border-teal-500/5 hover:bg-teal-500/5"
                   >
                     <TableCell>
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
@@ -212,7 +212,7 @@ export default function Leaderboard() {
                     </TableCell>
                     <TableCell>
                       <span className={`font-bold ${
-                        entry.avg_score >= 0.8 ? 'text-emerald-400' :
+                        entry.avg_score >= 0.8 ? 'text-teal-400' :
                         entry.avg_score >= 0.5 ? 'text-yellow-400' : 'text-red-400'
                       }`}>
                         {(entry.avg_score * 100).toFixed(1)}%
