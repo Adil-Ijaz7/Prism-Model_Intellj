@@ -159,7 +159,7 @@ export default function EvaluationSuites() {
           </Button>
           <Button 
             onClick={() => setCreateOpen(true)}
-            className="bg-violet-600 hover:bg-violet-700"
+            className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
             data-testid="create-suite-btn"
           >
             <Plus className="w-4 h-4 mr-2" />
@@ -170,41 +170,41 @@ export default function EvaluationSuites() {
 
       {/* Info Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-violet-600/20 flex items-center justify-center">
-                <FlaskConical className="w-6 h-6 text-violet-400" />
+              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center">
+                <FlaskConical className="w-6 h-6 text-teal-400" />
               </div>
               <div>
                 <p className="text-slate-400 text-sm">Available Datasets</p>
-                <p className="text-2xl font-bold text-white">{datasets?.length || 0}</p>
+                <p className="text-2xl font-bold gradient-text">{datasets?.length || 0}</p>
               </div>
             </div>
           </CardContent>
         </Card>
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-indigo-600/20 flex items-center justify-center">
-                <Settings2 className="w-6 h-6 text-indigo-400" />
+              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center">
+                <Settings2 className="w-6 h-6 text-teal-400" />
               </div>
               <div>
                 <p className="text-slate-400 text-sm">Active Models</p>
-                <p className="text-2xl font-bold text-white">{candidateModels.length}</p>
+                <p className="text-2xl font-bold gradient-text">{candidateModels.length}</p>
               </div>
             </div>
           </CardContent>
         </Card>
-        <Card className="bg-[#0d1320] border-slate-800/50">
+        <Card className="glass-card border-teal-500/10">
           <CardContent className="p-6">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-yellow-600/20 flex items-center justify-center">
-                <Play className="w-6 h-6 text-yellow-400" />
+              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center">
+                <Play className="w-6 h-6 text-purple-400" />
               </div>
               <div>
                 <p className="text-slate-400 text-sm">Judge Models</p>
-                <p className="text-2xl font-bold text-white">{judgeModels.length}</p>
+                <p className="text-2xl font-bold gradient-text">{judgeModels.length}</p>
               </div>
             </div>
           </CardContent>
@@ -212,36 +212,36 @@ export default function EvaluationSuites() {
       </div>
 
       {/* How to use */}
-      <Card className="bg-[#0d1320] border-slate-800/50">
+      <Card className="glass-card border-teal-500/10">
         <CardHeader>
           <CardTitle className="text-white">How to Run an Evaluation</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="w-10 h-10 rounded-full bg-violet-600/20 flex items-center justify-center mx-auto mb-3">
-                <span className="text-violet-400 font-bold">1</span>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-3">
+                <span className="text-teal-400 font-bold">1</span>
               </div>
               <p className="text-white font-medium">Select Dataset</p>
               <p className="text-slate-500 text-sm mt-1">Choose prompts to evaluate</p>
             </div>
             <div className="text-center">
-              <div className="w-10 h-10 rounded-full bg-violet-600/20 flex items-center justify-center mx-auto mb-3">
-                <span className="text-violet-400 font-bold">2</span>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-3">
+                <span className="text-teal-400 font-bold">2</span>
               </div>
               <p className="text-white font-medium">Pick Models</p>
               <p className="text-slate-500 text-sm mt-1">Select models to compare</p>
             </div>
             <div className="text-center">
-              <div className="w-10 h-10 rounded-full bg-violet-600/20 flex items-center justify-center mx-auto mb-3">
-                <span className="text-violet-400 font-bold">3</span>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-3">
+                <span className="text-teal-400 font-bold">3</span>
               </div>
               <p className="text-white font-medium">Choose Judge</p>
               <p className="text-slate-500 text-sm mt-1">Select the evaluator model</p>
             </div>
             <div className="text-center">
-              <div className="w-10 h-10 rounded-full bg-violet-600/20 flex items-center justify-center mx-auto mb-3">
-                <span className="text-violet-400 font-bold">4</span>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-3">
+                <span className="text-teal-400 font-bold">4</span>
               </div>
               <p className="text-white font-medium">Run & Analyze</p>
               <p className="text-slate-500 text-sm mt-1">View results & leaderboard</p>
@@ -392,7 +392,7 @@ export default function EvaluationSuites() {
             </Button>
             <Button 
               onClick={handleCreateAndRun} 
-              className="bg-violet-600 hover:bg-violet-700"
+              className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
               disabled={createExperiment.isPending || runEvaluation.isPending}
             >
               <Play className="w-4 h-4 mr-2" />
@@ -431,7 +431,7 @@ export default function EvaluationSuites() {
             </Button>
             <Button 
               onClick={handleQuickRun} 
-              className="bg-violet-600 hover:bg-violet-700"
+              className="bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-400 hover:to-teal-500 rounded-xl"
               disabled={runEvaluation.isPending}
             >
               <Play className="w-4 h-4 mr-2" />
